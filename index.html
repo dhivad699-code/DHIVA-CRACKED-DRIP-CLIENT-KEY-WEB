@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIP CLIENT</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  overflow: hidden;
+  color: white;
+}
+
+/* 🎥 Background Video */
+video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+/* 🌫 Glass UI */
+.container {
+  text-align: center;
+  padding: 30px;
+}
+
+/* Logo */
+.logo {
+  width: 100px;
+  margin: 15px auto;
+}
+
+/* Glass Box */
+.glass {
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 25px;
+  margin: 20px;
+}
+
+/* Stylish Title */
+h1 {
+  font-size: 45px;
+  color: #d28cff;
+  text-shadow: 0 0 10px #d28cff,
+               0 0 20px #d28cff,
+               0 0 40px #a64dff;
+  letter-spacing: 3px;
+}
+
+/* Subtitle */
+.sub {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #ffffffcc;
+}
+
+/* Buttons */
+.btn {
+  margin-top: 15px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #a64dff;
+}
+
+/* Duration */
+.duration button {
+  margin: 5px;
+}
+
+.slider-text {
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+.success {
+  margin-top: 15px;
+  color: #00ffae;
+}
+</style>
+
+</head>
+<body>
+
+<!-- 🎥 Background Video -->
+<video autoplay loop id="bgVideo">
+  <source src="bg.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+
+  <h1>DRIP CLIENT</h1>
+
+  <!-- 🖼 Center Logo -->
+  <img src="logo.png" class="logo">
+
+  <p class="sub">WELCOME TO DHIVA DRIP CRACKED VERSION</p>
+
+  <!-- DOWNLOAD -->
+  <button class="btn" onclick="downloadAPK()">DOWNLOAD APK</button>
+
+  <!-- GENERATE -->
+  <div class="glass">
+    <h2>🔑 GENERATE KEY</h2>
+
+    <div class="duration">
+      <button class="btn" onclick="setDays(1)">1 Day</button>
+      <button class="btn" onclick="setDays(3)">3 Days</button>
+      <button class="btn" onclick="setDays(7)">7 Days</button>
+      <button class="btn" onclick="setDays(15)">15 Days</button>
+      <button class="btn" onclick="setDays(30)">30 Days</button>
+    </div>
+
+    <div class="slider-text" id="days">Duration: 30 Days</div>
+
+    <button class="btn" onclick="generateKey()">GENERATE KEY</button>
+
+    <div class="success" id="msg"></div>
+  </div>
+
+</div>
+
+<script>
+let selectedDays = 30;
+let tgLink = "https://t.me/Panelzone299";
+
+let video = document.getElementById("bgVideo");
+let soundEnabled = false;
+
+function setDays(days) {
+  selectedDays = days;
+  document.getElementById("days").innerText = "Duration: " + days + " Days";
+  enableSound();
+}
+
+function generateKey() {
+  enableSound();
+  document.getElementById("msg").innerText = "✅ Opening Telegram...";
+  window.open(tgLink, "_blank");
+}
+
+function downloadAPK() {
+  enableSound();
+  window.open(tgLink, "_blank");
+}
+
+// 🔊 Enable Sound
+function enableSound() {
+  if (!soundEnabled) {
+    video.muted = false;
+    video.volume = 1;
+    video.play();
+    soundEnabled = true;
+  }
+}
+
+// 👉 ANY TOUCH / CLICK → SOUND ON
+document.addEventListener("click", enableSound);
+document.addEventListener("touchstart", enableSound);
+
+</script>
+
+</body>
+</html>
